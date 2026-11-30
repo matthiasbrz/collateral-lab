@@ -49,11 +49,11 @@ justifie, et celui qui les fragilise.
 
 ## Tourne seul : décision du 30/11/2026
 
-- Où : la CI
-- Comment : prévu le lundi à 07:17 heure de Paris, une fois par semaine (cron 17 6 * * 1 en UTC, dans publication.yml.
-- Ce qu'elle accepte : un passage peut être retardé aux heures chargées, et abandonné si la charge est assez forte (page schedule). Les passages tournent sur les machines de GitHub (runs-on: ubuntu-24.04, dans publication.yml). Chaque passage part d'une machine neuve, sans données, et lancer.txt télécharge tout
-- Ce qui la rouvrirait : dans un dépôt public, les passages planifiés se désactivent après 60 jours sans activité (même page). Il est nécessaire de vérifier la bonne activation de la tâche planifiée. Ajouter Dagster, c'est installer [orchestration] sous Linux et rouvrir le constat uvloop
-- Les faits qui tranchent : Les passages tournent sur les machines de GitHub (runs-on: ubuntu-24.04, dans publication.yml). Des journaux conservés et lisibles (donc partageables) par tout le monde ayant accès au GitHub. L'installation nécessite seulement .[dev] (qualite.yml, l. 27 ; scripts/lancer.txt, l. 1), donc pas de Dagster.
+- Où : la CI, sur les machines de GitHub (`runs-on: ubuntu-24.04`, `publication.yml`, l. 25).
+- Comment : chaque jour, à 05:40 (40 5 * * 1). Le cron est à la ligne 14 de `publication.yml` (`17 6 * * 1` au 30/11) ; chaque passage part d'une machine neuve, sans données, et lance `scripts/lancer.txt`, téléchargement compris (l. 34).
+- Ce qu'elle accepte : un retard de 7 à 9 h les 12, 19 et 26/10 (`JOURNAL.md`, l. 543), puis de 9 h 38 à 12 h 02 les quatre lundis de novembre, 17:04, 17:29, 16:55 et 19:19 pour 07:17 (onglet Actions, relevé le 30/11), et aucun passage le 30/11 à 19:31 ; un passage abandonné si la charge est assez forte (page schedule de GitHub, consultée le 25/11).
+- Ce qui la rouvrirait : des passages planifiés retardés à répétition (cf. passages planifiés du 02-09-16-23/11, passage planifié du 30/11 à 20:23). Dans un dépôt public, les passages planifiés se désactivent après 60 jours sans activité du dépôt (même page). Ajouter Dagster, c'est installer `[orchestration]` sous Linux et rouvrir le constat `uvloop`.
+- Les faits qui tranchent : sur le poste, la sortie des étapes n'est pas capturée, « No log file available » sur les quatre étapes ouvertes du run `b3c97dd8` du 28/11 (relevé le 30/11) ; en CI, des journaux publics, conservés 90 jours (documentation de GitHub, grille du 27/11) ; la CI n'installe que `.[dev]` (`scripts/lancer.txt`, l. 1 ; `qualite.yml`, l. 27), donc pas de Dagster.
 
 ## Historique — la transition, 08/09 → 21/09
     reseau                  disque                      entrepot DuckDB
