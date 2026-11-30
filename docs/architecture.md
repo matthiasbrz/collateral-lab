@@ -47,6 +47,14 @@ justifie, et celui qui les fragilise.
 | Python et dbt plutôt qu'un seul outil | *Monolith Versus Modular* : modulaire dans le code, chaque outil fait une chose ; la transformation Python a été remplacée par dbt en gardant l'ingestion (21/09) | Monolithique dans l'environnement : un seul venv, des contraintes communes, et une dépendance qui manque arrête toute la chaîne |
 | Dagster plutôt qu'Airflow pour l'orchestration, le 07/11 (critères écrits le 06/11, `JOURNAL.md`) | *Interoperability* : Dagster lit le manifeste de dbt et fait de chaque modèle un actif ; *Total Cost of Ownership* : il s'installe dans l'environnement du poste Windows, sans WSL2 ni conteneur | *Today Versus the Future* : Airflow est le plus répandu des deux ; Dagster est porté par un éditeur (COSS), comme dbt Core, et cet éditeur passe chez Prefect (rachat annoncé en juillet 2026 ; nom, licence libre et feuille de route annoncés conservés) |
 
+## Tourne seul : décision du 30/11/2026
+
+- Où : la CI
+- Comment : prévu le lundi à 07:17 heure de Paris, une fois par semaine (cron 17 6 * * 1 en UTC, dans publication.yml.
+- Ce qu'elle accepte : un passage peut être retardé aux heures chargées, et abandonné si la charge est assez forte (page schedule). Les passages tournent sur les machines de GitHub (runs-on: ubuntu-24.04, dans publication.yml). Chaque passage part d'une machine neuve, sans données, et lancer.txt télécharge tout
+- Ce qui la rouvrirait : dans un dépôt public, les passages planifiés se désactivent après 60 jours sans activité (même page). Il est nécessaire de vérifier la bonne activation de la tâche planifiée. Ajouter Dagster, c'est installer [orchestration] sous Linux et rouvrir le constat uvloop
+- Les faits qui tranchent : Les passages tournent sur les machines de GitHub (runs-on: ubuntu-24.04, dans publication.yml). Des journaux conservés et lisibles (donc partageables) par tout le monde ayant accès au GitHub. L'installation nécessite seulement .[dev] (qualite.yml, l. 27 ; scripts/lancer.txt, l. 1), donc pas de Dagster.
+
 ## Historique — la transition, 08/09 → 21/09
     reseau                  disque                      entrepot DuckDB
     ------                  ------                      ---------------
