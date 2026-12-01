@@ -57,7 +57,7 @@ dbt build --profiles-dir .
 <!-- lancer:fin -->
 
 Ces commandes sont exécutées telles quelles par `scripts/reproduction_clone_neuf.ps1`,
-et sous Linux par la CI à chaque fusion dans `main`, et chaque lundi pour détecter une nouvelle livraison DVF.
+et sous Linux par la CI à chaque fusion dans `main`, et chaque jour à 04:40 UTC pour détecter une nouvelle livraison DVF.
 
 ### Mettre à jour un environnement existant
 
