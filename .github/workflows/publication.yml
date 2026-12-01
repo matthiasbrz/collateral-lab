@@ -1,7 +1,7 @@
 # Reconstruit toute la chaine sur Linux a chaque fusion dans main, puis
 # republie le catalogue dbt. Les commandes sont celles du README, executees
 # telles quelles depuis scripts/lancer.txt.
-# Detection d'une nouvelle livraison chaque lundi.
+# Detection d'une nouvelle livraison chaque jour a 04:40 UTC depuis le 01/12 (decision du 30/11, docs/architecture.md) ; pour defaire, remettre le cron "17 6 * * 1".
 # Livraison simulee apres la construction : l'incremental contre le full refresh (11/11).
 name: construction-et-publication
 
@@ -11,7 +11,7 @@ on:
   pull_request:
   workflow_dispatch:
   schedule:
-    - cron: "17 6 * * 1"
+    - cron: "40 4 * * *"
 
 permissions:
   contents: read
