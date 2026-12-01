@@ -136,7 +136,7 @@ Age du fichier : non mesure. Un fichier telecharge le 15 aout peut avoir ete cha
 Age du millesime : non mesure, et c'est celui vraiment interessant. Savoir si on tourne sur la derniere livraison 
 publiee exige de consulter data.gouv.fr, ce qu'aucun controle de fraicheur ne sait faire.
 Depuis le 05/10, la version est declaree : les empreintes de docs/empreintes_attendues.txt font echouer le telechargement
-sur toute autre version, et la CI le verifie chaque lundi.
+sur toute autre version, et la CI le verifie chaque jour depuis le 01/12 (chaque lundi avant).
 Consequence pratique : collateral.load (ex-build.py, renomme le 28/09) recharge les tables brutes a chaque execution, donc
 le controle sera vert en permanence.
 Il ne se declenchera que dans un seul cas - quelqu'un qui reprend le depot six mois plus tard sans savoir a quoi s'attendre.
