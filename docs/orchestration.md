@@ -1,6 +1,6 @@
 # Orchestration : comment la chaîne tombe
 
-Etat au 24/11/2026 : trois pannes provoquées sous Dagster, une par étage, lues dans les journaux. Aucun montage ne touche au code de `main` ni aux empreintes. Après les pannes n°2 et 3, base neuve : `11383 104651625292808720823545`. Ce document complète [Robustesse de la chaîne](robustesse.md), qui dit ce que fait chaque étape quand elle casse : il ne le répète pas.
+Etat au 02/12/2026 : trois pannes provoquées sous Dagster, une par étage, lues dans les journaux, puis la correction de `controler` (28/11). Aucun montage ne touche au code de `main` ni aux empreintes. Après les pannes n°2 et 3, base neuve : `11383 104651625292808720823545`. Ce document complète [Robustesse de la chaîne](robustesse.md), qui dit ce que fait chaque étape quand elle casse : il ne le répète pas.
 
 | Panne | Date | Statut | Etape fautive | Etapes en aval | Code de sortie | Ligne du journal qui dit pourquoi | Etat après la chute |
 |---||---||---||---||---||---||---||---|
@@ -11,9 +11,9 @@ Etat au 24/11/2026 : trois pannes provoquées sous Dagster, une par étage, lues
 ## Ce que les pannes montrent
 
  - Aucune étape en aval n'a été lancée après une chute, et le code de sortie a été 1 les trois fois.
- - La cause de `controler` est dans le message de Dagster, mais derrière une vingtaine de lignes de traceback, répétées dans `STEP_FAILURE` et `RUN_FAILURE` : retrouvée à froid en 5 min le 17/11, pour une minute visée. Défaut ouvert le 17/11 ; correction prévue en S16, vérifiée en reprovoquant la panne n°1.
- - Pour une étape qui lance une commande, le message de Dagster ne dit que `CalledProcessError` et le code de retour de la commande ; la cause est dans la sortie de la commande, juste au-dessus de l'échec dans le terminal, et dans les journaux de l'étape. Vu sur `construire` (n°2) et `telecharger` (n°3) ; `charger` et `capturer` lancent leur commande de la même façon. Lue à chaud en 1 min 30 et en 45 s ; à froid le 24/11 : 1 min (n°2) et 1 min (n°3). Constat ouvert le 23/11 : ce n'est pas la correction de `controler`.
- - La panne n°3 confirme sous Dasgter la ligne "Source indisponible" de [Robustesse de la chaîne](robustesse.md). Elle ne test pas la ligne "Téléchargement interrompu" : le réseau était coupé avant le lancement, le téléchargement n'a pas commencé.
+ - Jusqu'au 28/11, la cause de `controler` était dans le message de Dagster, mais derrière une vingtaine de lignes de traceback, répétées dans `STEP_FAILURE` et `RUN_FAILURE` : retrouvée à froid en 5 min le 17/11, pour une minute visée. Corrigé le 28/11 (PR n°142) : `controler` lève `dagster.Failure` ; la cause se lit en première ligne de `STEP_FAILURE`, attendue et obtenue en métadonnées, et en deuxième ligne de `RUN_FAILURE` ; statut et code 1 inchangés. À froid le 02/12 : la cause se lit en première ligne de `STEP_FAILURE`, en 5 secondes.
+ - Pour une étape qui lance une commande, le message de Dagster ne dit que `CalledProcessError` et le code de retour de la commande ; la cause est dans la sortie de la commande, juste au-dessus de l'échec dans le terminal, et dans les journaux de l'étape. Vu sur `construire` (n°2) et `telecharger` (n°3) ; `charger` et `capturer` lancent leur commande de la même façon. Lue à chaud en 1 min 30 et en 45 s ; à froid le 24/11 : 1 min (n°2) et 1 min (n°3). Constat ouvert le 23/11, accepté le 25/11 avec déclencheur : se rouvre si une lecture à froid dépasse la minute ; ce n'est pas la correction de `controler`.
+ - La panne n°3 confirme sous Dagster la ligne "Source indisponible" de [Robustesse de la chaîne](robustesse.md). Elle ne teste pas la ligne "Téléchargement interrompu" : le réseau était coupé avant le lancement, le téléchargement n'a pas commencé.
 
 ## Montages
 
