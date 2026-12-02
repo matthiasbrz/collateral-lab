@@ -121,7 +121,7 @@ Ce qu'il ne remplace pas - la liste honnête :
     - le tracé de la frontière lui-même, qui est une décision et le restera.
 La frontière écrite avant le portage a fait apparaître un découpage que le portage seul n'aurait pas révélé - 01_dim_commune fait trois choses.
 
-## Bilan Horaire à Semaine 15
+## Bilan Horaire à Semaine 16
 Les durées du journal comptent toute la séance, lecture comprise (règle du 19/11).
 
 | Semaine | Roadmap | POC | Total | Plafond |
@@ -141,6 +141,7 @@ Les durées du journal comptent toute la séance, lecture comprise (règle du 19
 | S13 | ~4 h 31 | arrêté | ~4 h 31 | 10 h |
 | S14 | ~3 h 27 | arrêté | ~3 h 27 | 10 h |
 | S15 | ~3 h 39 | arrêté | ~3 h 39 | 10 h |
+| S16 | ~4 h 08 | arrêté | ~4 h 08 | 10 h |
 
 ## 2026-09-14 - S5-J4 : La fraîcheur des sources
 Notes : 
@@ -731,3 +732,33 @@ fait : corrections du J3 : PR n°143, 2 min ; QCM du domaine 1 du guide 1.11, 14
 
 ## 2026-12-01 - S16-J5 : La mise en place, si la semaine la porte
 fait : corrections du J4 : PR n°145 à n°147, 24 min ; passage planifié du 30/11 : 20:23, succès, 1 min 39 s ; les six erreurs du QCM : rejouées avec leurs choix, 6 sur 6, mais les réponses écrites reprennent le texte des corrections et trois laissent la moitié de la question (4, 5 et 8) : le rappel sans rien d'ouvert reste à faire, mercredi ; passage planifié chaque jour, cron `40 4 * * *` à la ligne 14 de `publication.yml`, la ligne 4 dit comment défaire ; le job installe toujours `.[dev]` seul, `DAGSTER_HOME` sans objet en CI ; README, `docs/architecture.md` et `docs/cycle-de-vie.md` disent « chaque jour » ; si la livraison est là : `collateral.download` lève l'écart d'empreinte (`empreintes.py`, l. 44 à 47) et sort en code 1 (`download.py`, l. 155 à 157), `bash -ex` arrête `lancer.txt` (`publication.yml`, l. 34) : ni chargement, ni construction, ni catalogue, et le déploiement, qui dépend de la construction (l. 55), ne part pas ; le message propose de mettre à jour les empreintes, le protocole dit de ne pas y toucher avant la mesure ; premier passage quotidien attendu le 02/12, lu mercredi ; 17 min.
+
+## 2026-12-02 - S16-J6 : La preuve à froid, puis clore
+fait : corrections du J5 : PR n°149, 5 min ; preuve à froid, sans rien relancer : run `66e730de`, après la correction : la cause se lit en première ligne de `STEP_FAILURE`, en 5 secondes. ; run `59657e46`, avant : la cause se lisait dans RuntimeError de `STEP_FAILURE` ; les six erreurs du QCM, écrites sans rien ouvrir : 5 sur 6, écarts : question 8 (python); premier passage quotidien : pas encore passé à 08:55 ; `docs/orchestration.md` à jour ; point de contrôle et bilan horaire S16 ci-dessous ; S17 écrite ; 19 min.
+Point de contrôle S16 :
+Critère | Etat | Date
+Dette S15 soldée avant tout ajout : quatre lignes et trois notions de mémoire, arbitrages, clés naturelles, ligne S15 du bilan, grain au catalogue | tenu | 26/11 : 4 sur 4 et 3 sur 3, écarts notés ; 9 confortés, 0 nuancés, 0 contredits, 1 hors du livre ; clés naturelles dans `docs/modelisation.md` ; S15 à 3 h 39 ; grain en première ligne, corrigé le jour même (PR n°138 et n°139).
+Défaut vu avant d'être corrigé ; cause en première ligne ; statut, code 1 et signature inchangés ; commit du module seul | tenu | 28/11, PR n°142 : avant, la cause en troisième ligne de `STEP_FAILURE` et cachée dans `RUN_FAILURE` ; après, en première ligne, attendue et obtenue en métadonnées ; `RUN_FAILURE` et code 1 inchangés ; commit du module seul.
+Preuve à froid : l'endroit, puis le temps, avec sa réserve | tenu | 02/12 : première ligne de `STEP_FAILURE` en 5 secondes.
+Examen et journées de formation | hors dépôt, glissé | 27/11 ; suite le 04/12 (règle 7).
+Deux révisions dbt, écrites de mémoire puis vérifiées | partiel | 30/11 : QCM du domaine 1, 8 sur 14 en 12 min ; 01/12 : rejoué avec ses choix, pas un rappel ; 02/12 : rappel écrit, 5 sur 6.
+Critères, puis décision datée, avec ce qu'elle accepte et ce qui la rouvrirait | tenu | 27/11 au brouillon ; décision le 30/11 (PR n°144), corrigée le soir même (PR n°145 à n°147).
+Mise en place, si la semaine la porte | tenu | 01/12, PR n°148 : cron `40 4 * * *`, doc à jour ; premier passage quotidien le 02/12 : pas encore passé.
+Séances hors dépôt | faites | 27/11 et 28/11 (règle 7).
+Ligne S16 du bilan horaire à la somme | tenu | 02/12 : séances 48 + 50 + 38 + 33 + 17 + 19 min, corrections 10 + 2 + 2 + 24 + 5 min.
+S17 écrite | message envoyé | 02/12.
+Constats en fin de S16 :
+Constat | Date | Statut | Suite
+Cause de `controler` enfouie derrière le traceback de Dagster | 17/11 | fermé | Corrigée le 28/11 (PR n°142) ; à froid le 02/12.
+Branche « signature illisible » de `controler` | 28/11 | ouvert | Sa `RuntimeError` n'a jamais été provoquée (règle 14).
+Étapes qui lancent une commande : le message de Dagster ne dit que `CalledProcessError` | 23/11 | accepté, avec déclencheur | Inchangé.
+Capture des journaux de calcul coupée sous Windows | 28/11 | accepté, avec déclencheur | « No log file available » sur quatre étapes le 30/11 ; Dagster 1.13.29 la coupe sans `PYTHONLEGACYWINDOWSSTDIO` ; la CI n'est pas concernée ; se rouvre si une exécution locale doit se lire dans sa sortie.
+YAML avec des espaces en tête de fichier : dbt les tolère, PyYAML non | 26/11 | ouvert | Lecture stricte dans la garde du 01/12 ; au rituel avant sa troisième fois (règle 12).
+Passage planifié | 12/10 | en place, à lire | Quotidien depuis le 01/12 (PR n°148) ; retards mesurés de 7 h à 13 h 06 ; se rouvre sur un passage arrivé le lendemain, ou abandonné.
+Livraison DVF d'octobre | 12/08 | en attente | Empreintes conformes le 01/12 à 19:37.
+`docs/robustesse.md` dit encore « le passage du lundi » | 01/12 | daté du 11/11 | Réécrit avec la livraison réelle.
+Rappel remplacé par la relecture des corrections | 01/12 | ouvert | S17 : le rappel écrit avant toute correction.
+Seuils p1/p99 par millésime | 16/10 | en attente de la livraison réelle | Propre PR, nouvel étalon daté.
+`constraints.txt` figé sous Windows, `uvloop` sans version sous Linux | S13 | accepté, avec déclencheur | La décision du 30/11 garde la CI sans Dagster : inchangé.
+Déclencheur de l'entrepôt cloud (05/11) | 09/11 | à moitié atteint | Inchangé.
+Constats acceptés | S8 à S11 | acceptés | Inchangés.
