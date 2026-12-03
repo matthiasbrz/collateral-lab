@@ -122,7 +122,7 @@ Ce qu'il ne remplace pas - la liste honnête :
 La frontière écrite avant le portage a fait apparaître un découpage que le portage seul n'aurait pas révélé - 01_dim_commune fait trois choses.
 
 ## Bilan Horaire à Semaine 16
-Les durées du journal comptent toute la séance, lecture comprise (règle du 19/11).
+Les durées du journal comptent toute la séance, lecture comprise (règle du 19/11), fusion et garde de publication comprises (règle du 03/12) : leurs minutes ouvrent la ligne du lendemain, comme les corrections.
 
 | Semaine | Roadmap | POC | Total | Plafond |
 |---|---|---|---|---|
@@ -142,6 +142,8 @@ Les durées du journal comptent toute la séance, lecture comprise (règle du 19
 | S14 | ~3 h 27 | arrêté | ~3 h 27 | 10 h |
 | S15 | ~3 h 39 | arrêté | ~3 h 39 | 10 h |
 | S16 | ~4 h 08 | arrêté | ~4 h 08 | 10 h |
+
+Réserve S16 : ses durées s'arrêtaient au commit, sans la fusion ni la garde de publication, 3 à 5 min par séance : 18 à 30 min de plus que ~4 h 08.
 
 ## 2026-09-14 - S5-J4 : La fraîcheur des sources
 Notes : 
@@ -762,3 +764,6 @@ Seuils p1/p99 par millésime | 16/10 | en attente de la livraison réelle | Prop
 `constraints.txt` figé sous Windows, `uvloop` sans version sous Linux | S13 | accepté, avec déclencheur | La décision du 30/11 garde la CI sans Dagster : inchangé.
 Déclencheur de l'entrepôt cloud (05/11) | 09/11 | à moitié atteint | Inchangé.
 Constats acceptés | S8 à S11 | acceptés | Inchangés.
+
+## 2026-12-03 - S17-J1 : Les moitiés qui manquent, puis les premiers passages
+fait : corrections du J6 : PR n°151, 6 min ; de mémoire, sans rien ouvrir (règle 19) : moitiés du 2, du 5 et du 6 : 3 sur 3 ; la 8 entière : 3 parties sur 3 ; chiffrage du 06/11 : 4 éprouvés repassés partiels (2;4;5;6), 60 min, 22 h 45 → 23 h 45 ; passage `schedule` du 02/12 : aucun passage ; du 03/12 : 05:17, succès en 1 min 54 s ; règle de durée écrite au bilan horaire, réserve des fusions sous la ligne S16 ; notifications : initialement l'utilsateur ayant créé le workflow, sinon celui ayant modifier la syntaxe cron en dernier, sinon celui ayant réactivé le workflows si ce dernier était désactivé ; mes réglages : web et e-mail ; échecs seuls ; 24 min.
