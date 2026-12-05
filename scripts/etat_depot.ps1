@@ -309,6 +309,41 @@ if ($LASTEXITCODE -eq 0) { Ok "ruff check" } else { Echec "ruff check"; Detail $
 $sortieFormat = & ruff format --check . 2>&1
 if ($LASTEXITCODE -eq 0) { Ok "ruff format --check" } else { Echec "ruff format --check"; Detail $sortieFormat }
 
+# 26/11/2026 (PR #139) : dbt parse acceptait deux espaces devant la premiere cle d'etoile.yml, PyYAML refusait le fichier.
+$fichiersYaml = @(& git -c core.quotepath=false ls-files --cached --others --exclude-standard -- '*.yml' '*.yaml')
+if ($LASTEXITCODE -ne 0) {
+    Echec "YAML : git ls-files a echoue"
+} elseif ($fichiersYaml.Count -eq 0) {
+    Echec "YAML : aucun fichier a lire"
+} else {
+    $lectureYaml = @'
+import sys
+import yaml
+
+try:
+    with open(sys.argv[1], 'rb') as fichier:
+        yaml.safe_load(fichier)
+except (yaml.YAMLError, OSError, UnicodeError) as erreur:
+    print(erreur)
+    sys.exit(1)
+'@
+
+    $nbYamlLus = 0
+    foreach ($cheminYaml in $fichiersYaml) {
+        $sortieYaml = @(& python -c $lectureYaml $cheminYaml 2>&1)
+        $codeYaml = $LASTEXITCODE
+        if ($codeYaml -ne 0) {
+            Echec "YAML illisible : $cheminYaml"
+            Detail $sortieYaml
+            break
+        }
+        $nbYamlLus++
+    }
+
+    if ($nbYamlLus -eq $fichiersYaml.Count) {
+        Ok "YAML : $nbYamlLus fichiers lus"
+    }
+}
 
 # ============================================================================
 Section "7. Chaine de production"
