@@ -121,7 +121,7 @@ Ce qu'il ne remplace pas - la liste honnête :
     - le tracé de la frontière lui-même, qui est une décision et le restera.
 La frontière écrite avant le portage a fait apparaître un découpage que le portage seul n'aurait pas révélé - 01_dim_commune fait trois choses.
 
-## Bilan Horaire à Semaine 16
+## Bilan Horaire à Semaine 17
 Les durées du journal comptent toute la séance, lecture comprise (règle du 19/11), fusion et garde de publication comprises (règle du 03/12) : leurs minutes ouvrent la ligne du lendemain, comme les corrections.
 
 | Semaine | Roadmap | POC | Total | Plafond |
@@ -142,6 +142,7 @@ Les durées du journal comptent toute la séance, lecture comprise (règle du 19
 | S14 | ~3 h 27 | arrêté | ~3 h 27 | 10 h |
 | S15 | ~3 h 39 | arrêté | ~3 h 39 | 10 h |
 | S16 | ~4 h 08 | arrêté | ~4 h 08 | 10 h |
+| S17 | ~3 h 49 | arrêté | ~3 h 49 | 10 h |
 
 Réserve S16 : ses durées s'arrêtaient au commit, sans la fusion ni la garde de publication, 3 à 5 min par séance : 18 à 30 min de plus que ~4 h 08.
 
@@ -779,3 +780,35 @@ fait : fusion du J3 : 5 min ; corrections du J3 : PR n°157, 6 min ; QCM du doma
 
 ## 2026-12-08 - S17-J5 : La branche jamais provoquée
 fait : fusion du J4 : 5 min ; corrections du J4 : PR n°160, 14 min ; passage du jour par la commande : `creneau 2026-12-08 | arrive 2026-12-08 16:53 Paris | retard 11 h 13 | success | 2 min 16 s` ; « signature illisible » de `controler` provoquée sur une branche jetable, sans fichier modifié : base neuve, `controler` seul (op-selection controler), run f22e2073 ; la cause se lit en ligne 7 de `STEP_FAILURE` et en ligne 34 de `RUN_FAILURE` ; statut `failure` ; code 1 ; cause lue : `_duckdb.IOException: IO Error: Cannot open database "C:\Users\brzus\dev\collateral-lab\collateral.duckdb" in read-only mode: database does not exist` ; verdict : défaut à corriger en S18, la cause derrière la pile comme avant le 28/11, et un « que faire » qui ne correspond pas à la cause ; base neuve puis chaîne complète sur main : signature inchangée 11383 104651625292808720823545 ; rien de commité ; 16 min.
+
+## 2026-12-09 - S17-J6 : La semaine des passages, puis clore
+fait : fusion du J5 : 8 min ; à froid, sans rien ouvrir (règle 19) : 4 sur 5 en 5 min, la 2 et la 8 du domaine 1 et la Q4 justes, la Q5 fausse une troisième fois ; vérifiées ensuite ; passages par la commande, du 02 au 09/12 : 8 créneaux attendus, 6 arrivés, le 03/12 sans passage, le 09/12 pas encore là à 10:15 ; plus long retard : 23 h 37, créneau du 02/12 ; tous en succès ; la décision du 30/11 rouverte le 03/12, écrit dans `docs/architecture.md` ; point de contrôle et constats ci-dessous ; ligne S17 du bilan à la somme ; S18 : message envoyé ; 31 min.
+Point de contrôle S17 :
+Critère | Etat | Date
+Dette S16 soldée avant le code : moitiés de la 2, de la 5 et de la 6 et la 8 entière redites de mémoire, puis vérifiées ; chiffrage à jour ; règle de durée écrite, avec la réserve des fusions | tenu | 03/12, PR n°152 : moitiés 2 sur 3, la 2 manque ; la 8 : 1 partie sur 3 ; chiffrage 22 h 45 → 23 h 45 ; règle et réserve au bilan.
+Chaque passage `schedule` noté, à la main les deux premiers, par la commande ensuite, une date absente notée | tenu | 03/12 à la main ; commande le 04/12 (PR n°154), retrouvant jeudi à la minute ; du 04 au 09/12 par la commande ; créneau du 03/12 sans passage.
+Notifications : la documentation, puis les réglages | tenu | 03/12 : créateur du workflow, puis dernier auteur du cron, ou qui le réactive ; e-mail, « On GitHub », échecs seuls.
+Lecture stricte des YAML : vue échouer sur le cas du 26/11, au rituel, fichier nommé, passe sur `main`, signature inchangée | tenu | 05/12, PR n°156, corrigée par la n°157 : `dbt parse` code 0, PyYAML `ParserError` ligne 3 ; 10 fichiers lus.
+Branche « signature illisible » vue tomber | tenu, défaut trouvé | 08/12, PR n°161 : run `f22e2073`, cause en ligne 7 de `STEP_FAILURE` et 34 de `RUN_FAILURE` ; à corriger en S18 (règle 14).
+Domaine 2 au rythme de l'examen, ratées réécrites avant la correction, puis redites à froid | tenu | 07/12 : 4 sur 6 en 8 min, Q4 et Q5 réécrites avant la correction ; 09/12 à froid : 5 sur 5 en 5 min.
+Critères de la preuve d'alerte, sans conclusion | tenu | 07/12, au brouillon : quel échec provoquer, sans toucher aux empreintes et sans le mêler à une livraison ; sur quel passage : planifié ou lancé à la main ; ce qui doit arriver, où, et en combien de temps ; comment revenir en arrière.
+Hors dépôt | tenu | 04/12 (règle 7).
+Ligne S17 du bilan horaire à la somme, fusions comprises | tenu | 09/12 : 198 min jusqu'au J5, plus la ligne du jour.
+S18 écrite | message envoyé | 09/12.
+Constats en fin de S17 :
+Constat | Date | Statut | Suite
+Branche « signature illisible » de `controler` : la cause derrière la pile de Dagster | 08/12 | ouvert, reproduit | Base neuve et `--op-selection controler` ; à corriger en S18 (règle 14).
+Conseil de `db.py` (« fermez les autres sessions DuckDB ») donné aussi pour une base absente | 08/12 | ouvert | Vu dans la chute du 08/12 ; avec le défaut de `controler`.
+Étalon illisible : `controler` le lit après la signature (l. 58), chemin jamais vu tomber | 08/12 | ouvert | Une seule cause à la fois : après le défaut de `controler`.
+Décision du 30/11 (tourne seul) | 03/12 | rouverte | Passage du 02/12 arrivé le 03/12 (23 h 37) ; créneau du 03/12 sans passage ; du 04 au 08/12 : tenu, sans passage le 09/12 à 10:03 ; la suite en S18.
+YAML avec des espaces en tête de fichier : dbt les tolère, PyYAML non | 26/11 | soldé | 05/12, PR n°156 : lecture stricte au rituel.
+Nettoyage lancé avant la fusion : PR n°158 fermée sans fusion, commit hors garde (n°159) | 07/12 | fermé | 08/12 : le nettoyage vérifie la fusion avant de supprimer ; journal rétabli par la PR n°160.
+Rappel remplacé par la relecture des corrections | 01/12 | ouvert | Règle 19 appliquée le 03/12 et le 07/12 ; réécriture du 07/12 faite d'options recopiées, sans le pourquoi.
+Étapes qui lancent une commande : le message de Dagster ne dit que `CalledProcessError` | 23/11 | accepté, avec déclencheur | Inchangé.
+Capture des journaux de calcul coupée sous Windows | 28/11 | accepté, avec déclencheur | Inchangé.
+Livraison DVF d'octobre | 12/08 | en attente | Empreintes conformes à chaque passage, la dernière fois le 08/12 à 19:31.
+`docs/robustesse.md` dit encore « le passage du lundi » | 01/12 | daté du 11/11 | Réécrit avec la livraison réelle.
+Seuils p1/p99 par millésime | 16/10 | en attente de la livraison réelle | Inchangé.
+`constraints.txt` figé sous Windows, `uvloop` sans version sous Linux | S13 | accepté, avec déclencheur | Inchangé.
+Déclencheur de l'entrepôt cloud (05/11) | 09/11 | à moitié atteint | Inchangé.
+Constats acceptés | S8 à S11 | acceptés | Inchangés.
