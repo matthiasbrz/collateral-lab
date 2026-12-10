@@ -142,7 +142,7 @@ Les durées du journal comptent toute la séance, lecture comprise (règle du 19
 | S14 | ~3 h 27 | arrêté | ~3 h 27 | 10 h |
 | S15 | ~3 h 39 | arrêté | ~3 h 39 | 10 h |
 | S16 | ~4 h 08 | arrêté | ~4 h 08 | 10 h |
-| S17 | ~3 h 49 | arrêté | ~3 h 49 | 10 h |
+| S17 | ~3 h 57 | arrêté | ~3 h 57 | 10 h |
 
 Réserve S16 : ses durées s'arrêtaient au commit, sans la fusion ni la garde de publication, 3 à 5 min par séance : 18 à 30 min de plus que ~4 h 08.
 
@@ -790,8 +790,8 @@ Chaque passage `schedule` noté, à la main les deux premiers, par la commande e
 Notifications : la documentation, puis les réglages | tenu | 03/12 : créateur du workflow, puis dernier auteur du cron, ou qui le réactive ; e-mail, « On GitHub », échecs seuls.
 Lecture stricte des YAML : vue échouer sur le cas du 26/11, au rituel, fichier nommé, passe sur `main`, signature inchangée | tenu | 05/12, PR n°156, corrigée par la n°157 : `dbt parse` code 0, PyYAML `ParserError` ligne 3 ; 10 fichiers lus.
 Branche « signature illisible » vue tomber | tenu, défaut trouvé | 08/12, PR n°161 : run `f22e2073`, cause en ligne 7 de `STEP_FAILURE` et 34 de `RUN_FAILURE` ; à corriger en S18 (règle 14).
-Domaine 2 au rythme de l'examen, ratées réécrites avant la correction, puis redites à froid | tenu | 07/12 : 4 sur 6 en 8 min, Q4 et Q5 réécrites avant la correction ; 09/12 à froid : 5 sur 5 en 5 min.
-Critères de la preuve d'alerte, sans conclusion | tenu | 07/12, au brouillon : quel échec provoquer, sans toucher aux empreintes et sans le mêler à une livraison ; sur quel passage : planifié ou lancé à la main ; ce qui doit arriver, où, et en combien de temps ; comment revenir en arrière.
+Domaine 2 au rythme de l'examen, ratées réécrites avant la correction, puis redites à froid | partiel | 07/12 : 4 sur 6 en 8 min, Q4 et Q5 réécrites avant la correction ; 09/12 à froid : 4 sur 5 en 5 min, la Q5 fausse une troisième fois.
+Critères de la preuve d'alerte, sans conclusion | partiel : retouches du 07/12 à faire | 07/12, au brouillon : quel échec provoquer, sans toucher aux empreintes et sans le mêler à une livraison ; sur quel passage : planifié ou lancé à la main ; ce qui doit arriver, où, et en combien de temps ; comment revenir en arrière.
 Hors dépôt | tenu | 04/12 (règle 7).
 Ligne S17 du bilan horaire à la somme, fusions comprises | tenu | 09/12 : 198 min jusqu'au J5, plus la ligne du jour.
 S18 écrite | message envoyé | 09/12.
@@ -803,7 +803,7 @@ Conseil de `db.py` (« fermez les autres sessions DuckDB ») donné aussi pour u
 Décision du 30/11 (tourne seul) | 03/12 | rouverte | Passage du 02/12 arrivé le 03/12 (23 h 37) ; créneau du 03/12 sans passage ; du 04 au 08/12 : tenu, sans passage le 09/12 à 10:03 ; la suite en S18.
 YAML avec des espaces en tête de fichier : dbt les tolère, PyYAML non | 26/11 | soldé | 05/12, PR n°156 : lecture stricte au rituel.
 Nettoyage lancé avant la fusion : PR n°158 fermée sans fusion, commit hors garde (n°159) | 07/12 | fermé | 08/12 : le nettoyage vérifie la fusion avant de supprimer ; journal rétabli par la PR n°160.
-Rappel remplacé par la relecture des corrections | 01/12 | ouvert | Règle 19 appliquée le 03/12 et le 07/12 ; réécriture du 07/12 faite d'options recopiées, sans le pourquoi.
+Rappel remplacé par la relecture des corrections | 01/12 | ouvert | Règle 19 appliquée le 03/12 et le 07/12 ; réécriture du 07/12 faite d'options recopiées, sans le pourquoi ; 09/12 : 5 sur 5 noté pour 4 sur 5.
 Étapes qui lancent une commande : le message de Dagster ne dit que `CalledProcessError` | 23/11 | accepté, avec déclencheur | Inchangé.
 Capture des journaux de calcul coupée sous Windows | 28/11 | accepté, avec déclencheur | Inchangé.
 Livraison DVF d'octobre | 12/08 | en attente | Empreintes conformes à chaque passage, la dernière fois le 08/12 à 19:31.
@@ -812,3 +812,6 @@ Seuils p1/p99 par millésime | 16/10 | en attente de la livraison réelle | Inch
 `constraints.txt` figé sous Windows, `uvloop` sans version sous Linux | S13 | accepté, avec déclencheur | Inchangé.
 Déclencheur de l'entrepôt cloud (05/11) | 09/11 | à moitié atteint | Inchangé.
 Constats acceptés | S8 à S11 | acceptés | Inchangés.
+
+## 2026-12-10 - S18-J1 : Deux corrections, la Q5, puis l'examen
+fait : fusion du J6 : 8 min ; corrections du J6 : PR n°163, 2 min ; Q5 de mémoire, sans rien ouvrir (règle 19) : juste, puis vérifiée contre la page constraints de dbt ; raison : dbt ignore la contrainte et ne l'applique dans le DDL lors de la création de la vue, car une vue est une requête SQL et non un objet sauvegardé, la base de données ne peut vérifier cette contrainte lors de l'interrogation de cette requête. ; passages : le 09/12 arrivée à 19:23, retard de 13 h 43, le 10/12 sans passage à 08:25 ; hors dépôt, 7 min ; 16 min.
