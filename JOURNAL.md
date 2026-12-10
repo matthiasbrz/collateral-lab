@@ -142,7 +142,7 @@ Les durées du journal comptent toute la séance, lecture comprise (règle du 19
 | S14 | ~3 h 27 | arrêté | ~3 h 27 | 10 h |
 | S15 | ~3 h 39 | arrêté | ~3 h 39 | 10 h |
 | S16 | ~4 h 08 | arrêté | ~4 h 08 | 10 h |
-| S17 | ~3 h 49 | arrêté | ~3 h 49 | 10 h |
+| S17 | ~3 h 57 | arrêté | ~3 h 57 | 10 h |
 
 Réserve S16 : ses durées s'arrêtaient au commit, sans la fusion ni la garde de publication, 3 à 5 min par séance : 18 à 30 min de plus que ~4 h 08.
 
