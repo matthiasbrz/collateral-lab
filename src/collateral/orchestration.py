@@ -53,7 +53,24 @@ def controler(context) -> None:
     commande = [sys.executable, "-m", "collateral.controle", "--signature"]
     sortie = subprocess.run(commande, cwd=RACINE, capture_output=True, text=True)
     if sortie.returncode != 0:
-        raise RuntimeError(f"signature illisible : {sortie.stderr.strip()}")
+        diagnostic = sortie.stderr if sortie.stderr.strip() else sortie.stdout
+        # La premiere exception d'une trace chainee precede celle qui la reprend.
+        cause = next(
+            (
+                ligne
+                for ligne in diagnostic.splitlines()
+                if ligne and not ligne.startswith((" ", "\t", "Traceback ("))
+            ),
+            f"la commande a renvoye le code {sortie.returncode}",
+        )
+        raise Failure(
+            description=f"signature illisible : {cause}",
+            metadata={
+                "code_retour": sortie.returncode,
+                "stdout": sortie.stdout,
+                "stderr": sortie.stderr,
+            },
+        )
     obtenue = sortie.stdout.strip()
     attendue = SIGNATURE_ATTENDUE.read_text(encoding="utf-8").strip()
     if obtenue != attendue:
