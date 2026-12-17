@@ -122,7 +122,7 @@ Ce qu'il ne remplace pas - la liste honnête :
 La frontière écrite avant le portage a fait apparaître un découpage que le portage seul n'aurait pas révélé - 01_dim_commune fait trois choses.
 
 ## Bilan Horaire à Semaine 18
-Les durées du journal comptent toute la séance, lecture comprise (règle du 19/11), fusion et garde de publication comprises (règle du 03/12) : leurs minutes ouvrent la ligne du lendemain, comme les corrections.
+Les durées du journal comptent toute la séance, lecture comprise (règle du 19/11), fusion et garde de publication comprises (règle du 03/12) : leurs minutes ouvrent la ligne du lendemain. Les corrections, elles, sont comprises dans la durée de la séance qui les fait : « corrections du Jn : PR n°…, comprises », sans minutes à part (règle du 17/12).
 
 | Semaine | Roadmap | POC | Total | Plafond |
 |---|---|---|---|---|
@@ -863,3 +863,6 @@ Livraison DVF d'octobre | 12/08 | en attente | Empreintes conformes à chaque pa
 `docs/robustesse.md` dit encore « le passage du lundi » | 01/12 | daté du 11/11 | Réécrit avec la livraison réelle.
 Seuils p1/p99 par millésime | 16/10 | en attente de la livraison réelle | Inchangé.
 `constraints.txt` figé sous Windows, `uvloop` sans version sous Linux | S13 | accepté, avec déclencheur | Inchangé.
+
+## 2026-12-17 - S19-J1 : Les corrections du J6, puis la Q5
+fait : fusion du J6 : 4 min ; corrections du J6 : PR n°169, 4 min ; à froid, sans rien ouvrir (règle 19) : la Q5 du domaine 3, valeur de ligne de commande -> variable d'environnement -> variable définie dans `dbt_project.yml` ; vérifiée ensuite contre Environment variable configs (https://docs.getdbt.com/reference/global-configs/environment-variable-configs?version=1.11), écart : ras ; passages : le 16/12 arrivée à 16:37, retard de 10 h 57, succès, le 17/12 arrivé à 12:14, retard de 6 h 34, succès ; règle de durée : Les corrections, elles, sont comprises dans la durée de la séance qui les fait : « corrections du Jn : PR n°…, comprises », sans minutes à part. ; section 9 lue avant chaque commit ; 37 min.
