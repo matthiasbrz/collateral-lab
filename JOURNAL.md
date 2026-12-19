@@ -869,3 +869,6 @@ fait : fusion du J6 : 4 min ; corrections du J6 : PR n°169, comprises ; à froi
 
 ## 2026-12-18 - S19-J2 : Le one-to-one, puis « tourne seul » re-décidé
 fait : fusion du J1 : 5 min ; corrections du J1 : PR n°170, comprises ; hors dépôt, compris ; passages : le 18/12 arrivé à 11:47, retard de 6 h 07, en succès ; critères du 12/12 complétés avec les faits du 02 au 18/12 ; décision du 19/12 : maintien de la CI planifiée par GitHub Actions, relue contre les critères avant la fusion ; séance coupée : le 18/12 de 16:28 à 16:34, puis le 19/12 de 08:21 à 08:36 ; section 9 lue avant chaque commit ; 21 min.
+
+## 2026-12-19 - S19-J3 : Le conseil perdu, puis l'étalon illisible
+fait : fusion du J2 : 5 min ; corrections du J2 : PR n°171, comprises ; passages : le 19/12 arrivée à 11:17, retard de 5 h 37, succès ; conseil perdu, base absente, `controler` seul : la cause en ligne 1 de `STEP_FAILURE`, le « que faire » de `db.py` dans la description, statut `failure`, code 1 ; base reconstruite, chaîne entière : 11383 104651625292808720823545, code 0 ; étalon mal formé, `controler` seul : `success`, code 0 ; étalon vide : `signature modifiee`, `failure`, code 1 ; étalon rétabli : 11383 104651625292808720823545, code 0 ; chute propre ; rien de commité sur la branche jetable ; section 9 lue avant chaque commit ; 15 min.
