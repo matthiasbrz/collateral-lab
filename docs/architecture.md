@@ -63,9 +63,9 @@ justifie, et celui qui les fragilise.
 - Ce qui la rouvrirait : Un nouveau créneau sans passage avant minuit, heure de Paris, soit 18 h 20 de retard l'hiver et 17 h 20 l'été. Une désactivation de la planification ou l'absence de notification lors de la preuve d'un échec planifié rouvrirait également la décision.
 - Les faits qui tranchent : Le passage du 02/12 est arrivé le lendemain avec 23 h 37 de retard, celui du 03/12 reste indéterminé. Les dix passages suivants ont tenu la journée. Les 12/12 et 13/12, la CI a téléchargé les cinq fichiers et vérifié leurs empreintes. L'API ajouterait un déclencheur externe et un jeton disposant du droit d'écriture sur Actions. Sur le poste, le téléchargement réutilise les fichiers présents (`download.py`, l. 43), la chaîne exige une base neuve (`orchestration.py`, l. 26-27) et la sortie des étapes reste indisponible dans Dagster (`JOURNAL.md`, constat du 28/11). Combiner les deux voies doublerait une partie des traitements sans supprimer les retards de détection de la livraison en CI.
 - Mise en place : aucune, la CI tourne ainsi depuis le 01/12 (décision du 30/11) ; reste la preuve d'alerte, en S19.
-- Rouverte le 16/12 : le passage du créneau du 15/12 est arrivé le 16/12 à 01:43, 20 h 03 de retard, au-delà des 18 h 20 de l'hiver (`scripts/lire_passages.ps1`). La preuve d'alerte attend la nouvelle décision.  Tranchée le 18/12 : maintien de la CI planifiée par GitHub Actions, section suivante.
+- Rouverte le 16/12 : le passage du créneau du 15/12 est arrivé le 16/12 à 01:43, 20 h 03 de retard, au-delà des 18 h 20 de l'hiver (`scripts/lire_passages.ps1`). La preuve d'alerte attend la nouvelle décision.  Tranchée le 19/12 : maintien de la CI planifiée par GitHub Actions, section suivante.
 
-## Tourne seul : décision du 18/12/2026
+## Tourne seul : décision du 19/12/2026
 
 - La voie : maintien de la CI planifiée par GitHub Actions. Le cron de `publication.yml` reste à 04:40 UTC sur `main`. La CI peut vérifier les fichiers distants même lorsque le poste est éteint.
 - Ce qu'elle accepte : « chaque jour » signifie une arrivée (`created_at`) le jour du créneau, avant minuit à Paris. Les retards admis restent inférieurs à 18 h 20 en hiver et à 17 h 20 en été. Une arrivée le lendemain compte comme un jour manqué, même en cas de succès, car la source n'a pas été vérifiée à temps par ce passage.
