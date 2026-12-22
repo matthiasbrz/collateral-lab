@@ -54,15 +54,14 @@ def controler(context) -> None:
     sortie = subprocess.run(commande, cwd=RACINE, capture_output=True, text=True)
     if sortie.returncode != 0:
         diagnostic = sortie.stderr if sortie.stderr.strip() else sortie.stdout
-        # La premiere exception d'une trace chainee precede celle qui la reprend.
-        cause = next(
-            (
-                ligne
-                for ligne in diagnostic.splitlines()
-                if ligne and not ligne.startswith((" ", "\t", "Traceback ("))
-            ),
-            f"la commande a renvoye le code {sortie.returncode}",
-        )
+        # Garder la derniere exception et toutes les lignes qui la suivent.
+        _, _, trace = diagnostic.rpartition("Traceback (most recent call last):")
+        lignes = trace.splitlines()
+        cause = f"la commande a renvoye le code {sortie.returncode}"
+        for indice, ligne in enumerate(lignes):
+            if ligne and not ligne[0].isspace():
+                cause = "\n".join(lignes[indice:]).rstrip()
+                break
         raise Failure(
             description=f"signature illisible : {cause}",
             metadata={
