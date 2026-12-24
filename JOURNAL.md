@@ -923,3 +923,6 @@ Constats en fin de S19 :
 | `docs/robustesse.md` dit encore « le passage du lundi » | 01/12 | daté du 11/11 | Réécrit avec la livraison réelle. |
 | Seuils p1/p99 par millésime | 16/10 | en attente de la livraison réelle | Inchangé. |
 | `constraints.txt` figé sous Windows, `uvloop` sans version sous Linux | S13 | accepté, avec déclencheur | Inchangé. |
+
+## 2026-12-24 - S20-J1 : Les corrections du J6, puis la Q5 autrement
+fait : fusion du J6 : 4 min ; corrections du J6 : PR n°176, comprises, J6 à 46 min et S19 à 222 min ; Q5 du domaine 3, écrite avant d'ouvrir le journal (règle 19), énoncé sous les yeux : qui pose le réglage, ordre et effet justes, les trois réunis pour la première fois ; énoncé nouveau (réglage posé par le seul dbt_project.yml) : juste ; vérifiées ensuite contre la documentation 1.11 (Environment variable configs, Failing fast, build), écarts : aucun, un complément, l'exécution finit en erreur ; relevé à 17:13, heure de Paris : le 23/12 arrivée à 12:48, retard de 7 h 08, succès, le 24/12 arrivée à 12:55, retard de 7 h 15, succès, déclencheur de la décision du 19/12 : aucun ; dates des deux copies retrouvées : celles des copies lues le 16/12, pas des dates de consultation ; les trois faits relus sur les pages de GitHub ; section 9 lue avant chaque commit ; 19 min.
