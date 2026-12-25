@@ -71,7 +71,14 @@ def controler(context) -> None:
             },
         )
     obtenue = sortie.stdout.strip()
-    attendue = SIGNATURE_ATTENDUE.read_text(encoding="utf-8").strip()
+    try:
+        texte_etalon = SIGNATURE_ATTENDUE.read_text(encoding="utf-8")
+    except UnicodeDecodeError as erreur:
+        raise Failure(
+            description=f"etalon illisible : {SIGNATURE_ATTENDUE.name}",
+            metadata={"erreur": str(erreur)},
+        ) from erreur
+    attendue = texte_etalon.strip()
     if obtenue != attendue:
         raise Failure(
             description=f"signature modifiee : attendue {attendue}, obtenue {obtenue}",
