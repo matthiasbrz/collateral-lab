@@ -79,6 +79,11 @@ def controler(context) -> None:
             metadata={"erreur": str(erreur)},
         ) from erreur
     attendue = texte_etalon.strip()
+    if not attendue:
+        raise Failure(
+            description=f"etalon vide : {SIGNATURE_ATTENDUE.name}",
+            metadata={"taille_octets": SIGNATURE_ATTENDUE.stat().st_size},
+        )
     if obtenue != attendue:
         raise Failure(
             description=f"signature modifiee : attendue {attendue}, obtenue {obtenue}",
