@@ -1,14 +1,40 @@
 """Ouverture d'une connexion a l'entrepot DuckDB."""
 
+import errno
 import logging
+import os
 from collections.abc import Iterator
 from contextlib import contextmanager
+from pathlib import Path
 
 import duckdb
 
 from collateral.config import BASE_DUCKDB
 
 logger = logging.getLogger(__name__)
+
+
+def _base_verrouillee(chemin: Path, lecture_seule: bool) -> bool:
+    """Teste l'acces demande sans attendre, creer ni tronquer la base."""
+    mode = "rb" if lecture_seule else "r+b"
+    try:
+        with chemin.open(mode) as fichier:
+            if os.name == "nt":
+                return False
+
+            import fcntl
+
+            # Sous Unix, l'ouverture seule ne teste pas le verrou de DuckDB.
+            verrou = fcntl.LOCK_SH if lecture_seule else fcntl.LOCK_EX
+            try:
+                fcntl.lockf(fichier, verrou | fcntl.LOCK_NB)
+            except OSError as erreur:
+                return erreur.errno in (errno.EACCES, errno.EAGAIN)
+    except OSError as erreur:
+        # Sous Windows, un conflit de partage et un refus de droits peuvent
+        # tous deux donner EACCES a l'ouverture. La cause DuckDB reste visible.
+        return os.name == "nt" and erreur.errno in (errno.EACCES, errno.EAGAIN)
+    return False
 
 
 @contextmanager
@@ -22,18 +48,9 @@ def connexion(lecture_seule: bool = False) -> Iterator[duckdb.DuckDBPyConnection
         except OSError:
             base_absente = False
 
-        cause = str(erreur)
         if base_absente:
             conseil_connexion = 'construisez la base en suivant la section "Lancer" du README.'
-        elif any(
-            indice in cause
-            for indice in (
-                "File is already open in",
-                "Conflicting lock is held",
-                "being used by another process",
-                "utilisé par un autre processus",
-            )
-        ):
+        elif _base_verrouillee(BASE_DUCKDB, lecture_seule):
             conseil_connexion = (
                 "fermez les autres sessions DuckDB - console Python, "
                 "extension VS Code, autre terminal - puis relancez."
