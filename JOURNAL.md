@@ -121,7 +121,7 @@ Ce qu'il ne remplace pas - la liste honnête :
     - le tracé de la frontière lui-même, qui est une décision et le restera.
 La frontière écrite avant le portage a fait apparaître un découpage que le portage seul n'aurait pas révélé - 01_dim_commune fait trois choses.
 
-## Bilan Horaire à Semaine 19
+## Bilan Horaire à Semaine 20
 Les durées du journal comptent toute la séance, lecture comprise (règle du 19/11), fusion et garde de publication comprises (règle du 03/12) : leurs minutes ouvrent la ligne du lendemain. Les corrections, elles, sont comprises dans la durée de la séance qui les fait : « corrections du Jn : PR n°…, comprises », sans minutes à part (règle du 17/12).
 
 | Semaine | Roadmap | POC | Total | Plafond |
@@ -145,6 +145,7 @@ Les durées du journal comptent toute la séance, lecture comprise (règle du 19
 | S17 | ~3 h 57 | arrêté | ~3 h 57 | 10 h |
 | S18 | ~4 h 09 | arrêté | ~4 h 09 | 10 h |
 | S19 | ~3 h 42 | arrêté | ~3 h 42 | 10 h |
+| S20 | ~2 h 50 | arrêté | ~2 h 50 | 10 h |
 
 Réserve S16 : ses durées s'arrêtaient au commit, sans la fusion ni la garde de publication, 3 à 5 min par séance : 18 à 30 min de plus que ~4 h 08.
 
@@ -938,3 +939,41 @@ fait : fusion du J3 : 3 min ; corrections du J3 : aucune ; domaine 5 du guide 1.
 
 ## 2026-12-29 - S20-J5 : Les déclencheurs, puis le verrou
 fait : fusion du J4 : 5 min ; corrections du J4 : aucune ; relevé à 07:06, heure de Paris : le 28/12 arrivée à 14:40, retard de 9 h 00, succès, le 29/12 pas encore arrivé, déclencheur de la décision du 19/12 : aucun ; déclencheurs, PR n°180 : `scripts/lire_passages.ps1` part des créneaux et non plus des passages, signale celui qui n'a rien avant minuit à Paris et lit l'état du workflow ; décision du 19/12 complétée (`docs/architecture.md`) ; prouvé sur les faits : les 02/12, 03/12 et 15/12 signalés, rien d'autre jusqu'au 28/12, les 26 lignes d'avant inchangées, workflow `active`, état désactivé simulé dans la console, workflow non touché ; PR n°180, construction en échec sur la PR, puis sur main après la fusion, courriels reçus à 07:23 et 07:25 : HTTP 500 de l'INSEE au téléchargement du COG, ni livraison DVF ni défaut du script ; verrou, base tenue par une autre session, libellé sous Windows : celui du 15/12, suivi de « File is already open in » et du processus ; correction de `db.py` : après un refus, l'accès demandé est retenté auprès du système, le message de DuckDB n'est plus lu ; rejoué sous Windows : base tenue en écriture, lecture demandée, le conseil des sessions, code 1 ; tenue en lecture, écriture demandée, même conseil, code 1, lecture demandée, la signature, code 0 ; base absente, le conseil du README, code 1 ; base libre, 11383 104651625292808720823545, code 0 ; mêmes conseils sous Linux, sur une copie ; rituel complet avant le commit du correctif : chaîne refaite, signature inchangée ; section 9 lue avant chaque commit ; séance coupée : de 07:06 à 07:36, puis reprise à 07:42 ; 34 min.
+
+## 2026-12-30 - S20-J6 : À froid, la somme, puis clore
+fait : fusion du J5 : 4 min ; corrections du J5 : PR n°182, comprises ; à froid, avant d'ouvrir le journal, sans rien ouvrir (règle 19), sept questions ouvertes en 13 min : 4 justes (1, 2, 5 et 8), 2 à moitié (3 et 6), 1 fausse (la Q5 du domaine 3) ; correction sourcée ensuite (dbt : build, Unit tests, store_failures, Failing fast, Environment variable configs), pages non ouvertes, écarts : 3, l'ordre juste, la suite d'un test unitaire en échec non écrite ; 6, `dbt_test__audit` écrit avec un seul souligné, la table restée vide non dite ; Q5 du domaine 3, l'ordre de priorité juste, les deux valeurs inversées, l'effet contredit ; passages par la commande, du 24 au 30/12, relevés à 08:26, heure de Paris : 7 créneaux attendus, 6 arrivés le jour même, tous en succès, le 30/12 pas encore arrivé ; plus long retard : 9 h 00 pour le créneau du 28/12, arrivé à 14:40 ; déclencheur de la décision du 19/12 : aucun ; `scripts/somme_journal.ps1`, écrit de ma main : S17 à 237 min, S18 à 249, S19 à 222, espace finale tolérée, durée illisible signalée ; point de contrôle et constats recoupés avec les PR n°176 à 181 ; bilan horaire « à Semaine 20 », ligne S20 à 170 min ; S21 écrite hors dépôt, envoyée après la vérification ; section 9 lue avant chaque commit ; séance coupée : de 08:12 à 08:38, puis reprise à 08:42 ; 28 min.
+Point de contrôle S20 :
+| Critère | État | Date et preuve |
+|---|---|---|
+| Corrections du J6 de la S19 dans le dépôt en ouverture | tenu | 24/12, PR n°176, commit `9c67c67`. J6 à 50 min (46 de séance), S19 à 222 min (3 h 42). |
+| Q5 du domaine 3 écrite avant d'ouvrir le journal, scénario d'abord, effet en une phrase | partiel | 24/12, PR n°176 : juste, énoncé sous les yeux, puis juste sur un énoncé nouveau. 30/12, à froid et sans énoncé : l'ordre juste, les valeurs inversées, l'effet contredit. |
+| Dates des deux copies citées dans la décision du 22/12 retrouvées | tenu | 24/12, PR n°176, commit `34286bf`. Celles des copies lues le 16/12, pas des dates de consultation. |
+| Défauts de l'étalon vus avant d'être corrigés, puis fichier nommé, statut, code 1 et signature inchangés | tenu | Mal formé : 25/12, PR n°177, commit `c2a861a`. Vide : 26/12, PR n°178, commit `5ce0942`. |
+| Limite du 11/12 vue tomber sur l'ancienne version, puis tenir sur l'actuelle, sans commit | tenu | 26/12, écrit dans la PR n°178. Version `12951be` : l'avertissement pris pour la cause. Version actuelle : cause et conseil en lignes 2 et 3. |
+| Domaine 5 au rythme de l'examen, ratées réécrites sans les choix, puis redites à froid | partiel | 28/12, PR n°179 : 2 sur 8 en 12 min, réécriture parmi les lettres restantes (règle 19 non tenue), 3 sur 6. 30/12, à froid, en questions ouvertes : 4 justes et 2 à moitié sur 6. |
+| Moitié de `dbt clone` redite de mémoire | tenu | 28/12, PR n°179. Énoncé nouveau, commande et sort des trois relations justes, le pourquoi non écrit. |
+| Déclencheurs signalés par la commande, prouvés sur le 02/12, le 03/12 et le 15/12 | tenu | 29/12, PR n°180, commit `6e78289`. Les trois signalés, rien d'autre jusqu'au 28/12. |
+| Verrou reconnu sans le libellé du message | tenu | 29/12, PR n°181, commit `62852a1`. Quatre cas rejoués sous Windows, les mêmes sous Linux sur une copie. |
+| Somme du journal en script | tenu | 30/12, PR n°182, commit `2874208`. S18 à 249 min et S19 à 222, comme au bilan, S17 à 237 aussi. |
+| Chaque durée comptée à la fin de sa séance, chaque « fait » vérifié contre le dépôt | partiel | Durées justes du J1 au J5. Faits repris le lendemain pour le J1 (PR n°177), le J2 (PR n°178) et le J5 (PR n°182). |
+| Ligne S20 du bilan horaire à la somme | tenu | 30/12, par le script : J1 23, J2 19, J3 22, J4 39, J5 39 et J6 28 min, soit S20 à 270 min. |
+| S21 écrite | tenu | 30/12 : disponibilités et contenu hors dépôt, message envoyé après la vérification. |
+Constats en fin de S20 :
+| Constat | Date | Statut | Suite |
+|---|---|---|---|
+| Étalon mal formé et étalon vide | 19/12 | corrigés les 25 et 26/12 (PR n°177 et n°178) | Clos. |
+| Limite de la description de `controler` | 11/12 | vue tomber puis tenir le 26/12 (PR n°178) | Clos. |
+| Dates des deux copies citées dans la décision du 22/12 | 22/12 | retrouvées le 24/12 (PR n°176) | Clos. |
+| Déclencheurs lus de mémoire | 16/12 | signalés par la commande depuis le 29/12 (PR n°180) | Clos. |
+| Détection du verrou au libellé du message de DuckDB | 15/12 | reconnu sans le message depuis le 29/12 (PR n°181) | Clos. Un test unitaire à étudier en S21. |
+| Somme du journal comptée à la main | 23/12 | en script depuis le 30/12 (PR n°182) | Clos. |
+| Rappel remplacé par la relecture des corrections | 01/12 | ouvert | 30/12, à froid : 4 justes et 2 à moitié sur les six ratées du 28/12, la Q5 du domaine 3 fausse. À rejouer en S21 sur une branche jetable. |
+| `download_cog` rend l'erreur HTTP brute, sans URL ni geste à faire, alors que `docs/robustesse.md` l'annonce pour l'Insee aussi | 29/12 | ouvert | En S21, correctif et test. Relances automatiques à trancher. |
+| Étalon vide : le rituel accuse encore la signature (`etat_depot.ps1`, l. 407) | 26/12 | ouvert | En S21, à reproduire d'abord (règle 14). |
+| PR n°180 fusionnée avec son contrôle en échec | 29/12 | relevé | La fusion attend le vert. |
+| Preuve d'alerte | 07/12 | en attente | Courriels reçus le 29/12 pour une PR et pour `main`, pas encore pour un passage planifié. |
+| Délai d'un déclenchement par l'API | 22/12 | à mesurer | Au prochain créneau sans arrivée avant minuit à Paris. |
+| Livraison DVF d'octobre | 12/08 | en attente | Empreintes conformes au dernier passage planifié, le 29/12 à 14:01. |
+| `docs/robustesse.md` dit encore « le passage du lundi » | 01/12 | daté du 11/11 | Réécrit avec la livraison réelle. |
+| Seuils p1/p99 par millésime | 16/10 | en attente de la livraison réelle | Inchangé. |
+| `CalledProcessError` des étapes, journaux de calcul coupés sous Windows, `constraints.txt` figé sous Windows | S13 à S15 | acceptés, avec déclencheur | Inchangés. |
